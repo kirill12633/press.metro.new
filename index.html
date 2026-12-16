@@ -16,6 +16,7 @@
 <link rel="canonical" href="https://kirill12633.github.io/press.metro.new/" id="canonicalLink">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://img.youtube.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -265,12 +266,15 @@
   <div class="vfs-hint" id="vfsHint">Свайп ↑↓ для переключения</div>
 </div>
 
+<!-- ВАЖНО: marked и DOMPurify ДО основного скрипта -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.8/dist/purify.min.js"></script>
 <script>
 const SUPABASE_URL = 'https://sykrarmpxorjdwglgftq.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_kXF-MxD6dZhOw3qJNSSqeg__Z7KUT26';
 const SITE = 'https://kirill12633.github.io/press.metro.new/';
-const CONFIG = { newsLimit: 50, verticalsLimit: 8, readAlsoLimit: 3, homeCacheMax: 11 };
+const CONFIG = { newsLimit: 50, verticalsLimit: 8, readAlsoLimit: 3 };
 
 const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
@@ -296,6 +300,15 @@ const catPath = slug => CATEGORY_PATHS[slug] || 'other';
 function escapeHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 const fmtDate = d => new Date(d).toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'});
 function readingTime(text){ const w = String(text||'').trim().split(/\s+/).length; return Math.max(1, Math.ceil(w/200)) + ' мин'; }
+
+/* Markdown: синхронно, библиотеки уже загружены */
+function renderMarkdown(md){
+  if(!window.marked || !window.DOMPurify){
+    return escapeHtml(md || '').replace(/\n/g, '<br>');
+  }
+  const html = window.marked.parse(md || '', {breaks:true, gfm:true});
+  return window.DOMPurify.sanitize(html, {ADD_ATTR:['target','allowfullscreen','frameborder','referrerpolicy']});
+}
 
 const DEFAULT_TITLE = 'Метро New International';
 const DEFAULT_DESC = document.querySelector('meta[name="description"]')?.content || '';
@@ -356,7 +369,7 @@ function updateBottomNav(active){
 
 async function showVideo(videoId, token){
   if(!isValidYT(videoId)) return go('./', true);
-  document.getElementById('videoWrap').innerHTML = '<div class="skeleton" style="width:100%;height:100%;"></div>';
+  document.getElementById('videoWrap').innerHTML = '<div class="skeleton" style="width:100%;aspect-ratio:16/9;"></div>';
   document.getElementById('videoTitle').textContent = 'Загрузка...';
   document.getElementById('videoDesc').textContent = '';
   document.getElementById('videoMeta').innerHTML = '';
@@ -365,7 +378,8 @@ async function showVideo(videoId, token){
   if(token !== renderToken) return;
   if(error || !v) return go('./', true);
   const title = v.title || 'Видео';
-  document.getElementById('videoWrap').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen title="${escapeHtml(title)}"></iframe>`;
+  const src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&rel=0&playsinline=1&modestbranding=1`;
+  document.getElementById('videoWrap').innerHTML = `<iframe src="${src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen loading="eager" title="${escapeHtml(title)}"></iframe>`;
   document.getElementById('videoTitle').textContent = title;
   document.getElementById('videoDesc').textContent = v.short || '';
   document.getElementById('videoMeta').innerHTML = (v.is_live ? '<span style="color:var(--live);font-weight:700;">● LIVE</span> ' : '') + `<span>${escapeHtml(v.duration||'')}</span>`;
@@ -394,9 +408,17 @@ async function showArticle(id, token){
   if(data.author) metaHtml = `<div class="article-author">${data.author_avatar?`<img src="${escapeHtml(data.author_avatar)}" alt="">`:''}<span>${escapeHtml(data.author)}</span></div>` + metaHtml;
   document.getElementById('articleMeta').innerHTML = metaHtml;
   const cover = document.getElementById('articleCover');
-  if(data.cover_image){ cover.innerHTML = `<img src="${escapeHtml(data.cover_image)}" alt="">`; cover.style.display = 'block'; }
-  else { cover.innerHTML = ''; cover.style.display = 'none'; }
-  document.getElementById('articleBody').innerHTML = renderMarkdown(data.body || data.excerpt || '');
+  if(data.cover_image){
+    const caption = data.photo_author ? `<figcaption>Фото: ${escapeHtml(data.photo_author)}</figcaption>` : '';
+    cover.innerHTML = `<figure><img src="${escapeHtml(data.cover_image)}" alt="${escapeHtml(data.title)}">${caption}</figure>`;
+    cover.style.display = 'block';
+  } else {
+    cover.innerHTML = '';
+    cover.style.display = 'none';
+  }
+  const bodyEl = document.getElementById('articleBody');
+  bodyEl.innerHTML = renderMarkdown(data.body || data.excerpt || '');
+  enhanceArticleImages(bodyEl);
   const pageUrl = SITE + '?article=' + id;
   document.getElementById('shareTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(pageUrl) + '&text=' + encodeURIComponent(data.title);
   document.getElementById('shareVk').href = 'https://vk.com/share.php?url=' + encodeURIComponent(pageUrl) + '&title=' + encodeURIComponent(data.title);
@@ -404,6 +426,21 @@ async function showArticle(id, token){
   const desc = data.excerpt || data.title;
   setMeta(data.title + ' — Метро New International', desc, desc, pageUrl, data.cover_image || DEFAULT_OG_IMAGE);
   window.scrollTo(0,0);
+}
+
+/* Подписи под <img> в теле: из title или data-caption */
+function enhanceArticleImages(root){
+  root.querySelectorAll('img').forEach(img => {
+    const caption = img.getAttribute('data-caption') || img.getAttribute('title') || '';
+    if(!caption) return;
+    if(img.closest('figure')) return;
+    const fig = document.createElement('figure');
+    img.parentNode.insertBefore(fig, img);
+    fig.appendChild(img);
+    const cap = document.createElement('figcaption');
+    cap.textContent = caption;
+    fig.appendChild(cap);
+  });
 }
 
 async function loadReadAlso(categorySlug, excludeId){
@@ -417,31 +454,6 @@ async function loadReadAlso(categorySlug, excludeId){
 
 function renderReadAlso(list){
   document.getElementById('readAlso').innerHTML = `<h2>Читать также</h2><div class="read-also-grid">${list.map(n => `<a class="ra-card" href="?article=${n.id}" onclick="go('?article=${n.id}');return false;">${n.cover_image?`<div class="ra-img"><img src="${escapeHtml(n.cover_image)}" alt="${escapeHtml(n.title)}" loading="lazy"></div>`:''}<div class="ra-body"><span class="ra-cat">${escapeHtml(catName(n.category_slug))}</span><h3>${escapeHtml(n.title)}</h3><div class="ra-date">${fmtDate(n.published_at)}</div></div></a>`).join('')}</div>`;
-}
-
-/* Markdown лениво */
-let mdLibs = null;
-async function ensureMarkdown(){
-  if(mdLibs) return mdLibs;
-  const [markedMod, purifyMod] = await Promise.all([
-    import('https://cdn.jsdelivr.net/npm/marked@12.0.0/lib/marked.esm.js'),
-    import('https://cdn.jsdelivr.net/npm/dompurify@3.0.8/dist/purify.es.mjs')
-  ]);
-  mdLibs = { marked: markedMod.marked || markedMod.default, DOMPurify: purifyMod.default };
-  return mdLibs;
-}
-function renderMarkdownSync(md, libs){
-  const { marked, DOMPurify } = libs;
-  const html = marked.parse(md || '', {breaks:true, gfm:true});
-  return DOMPurify.sanitize(html, {ADD_ATTR:['target','allowfullscreen','frameborder']});
-}
-function renderMarkdown(md){
-  if(mdLibs) return renderMarkdownSync(md, mdLibs);
-  return escapeHtml(md || '');
-}
-/* Подгружаем markdown при первой статье */
-async function preloadMarkdown(){
-  try { await ensureMarkdown(); } catch(e){ console.warn('markdown libs failed', e); }
 }
 
 async function shareArticle(){
@@ -497,7 +509,7 @@ async function loadHome(token){
     if(first){
       const readMin = readingTime(first.body || first.excerpt);
       heroInner.innerHTML = `
-        ${first.cover_image ? `<div class="hero-cover"><img src="${escapeHtml(first.cover_image)}" alt="${escapeHtml(first.title)}" fetchpriority="high"></div>` : ''}
+        ${first.cover_image ? `<div class="hero-cover"><img src="${escapeHtml(first.cover_image)}" alt="${escapeHtml(first.title)}" fetchpriority="high" decoding="async"></div>` : ''}
         <div class="hero-topline">${first.is_urgent ? '<span class="urgent-badge">Срочно</span>' : ''}<span class="hero-category">${escapeHtml(catName(first.category_slug))}</span></div>
         <h1><a href="?article=${first.id}" onclick="go('?article=${first.id}');return false;">${escapeHtml(first.title)}</a></h1>
         <p>${escapeHtml(first.excerpt || '')}</p>
@@ -513,7 +525,6 @@ async function loadHome(token){
     document.getElementById('reportsList').innerHTML = (reports.data||[]).filter(v=>isValidYT(v.video_id)).map((v,i) => `<div class="report-item" style="animation-delay:${i*0.06}s"><button class="report-video" onclick="go('?video=${v.video_id}')">${thumbImg(v.cover_image, v.video_id)}<span class="play">▶</span><span class="duration">${escapeHtml(v.duration||'')}</span></button><div class="report-content"><h3>${escapeHtml(v.title)}</h3><p>${escapeHtml(v.short||'')}</p></div><div class="report-meta">${escapeHtml(v.duration||'')}</div></div>`).join('') || '<p class="empty">Нет репортажей</p>';
 
     document.getElementById('verticalsScroll').innerHTML = verticalsCache.map((v,i) => `<button class="v-card" onclick="openVerticals(${i})" style="animation-delay:${i*0.06}s">${thumbImg(v.cover_image, v.video_id, 'v-bg')}<span class="v-badge">${escapeHtml(v.duration||'')}</span><span class="v-text"><span class="v-title">${escapeHtml(v.title)}</span><span class="v-meta">${escapeHtml(v.short||'')}</span></span></button>`).join('');
-    preloadMarkdown();
   } catch(err){
     console.error('loadHome:', err);
     document.getElementById('heroInner').innerHTML = '<p class="empty">Не удалось загрузить новости. Проверьте соединение.</p>';
@@ -525,7 +536,7 @@ const ytThumbHq = id => `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
 function ytFallback(img){ img.onerror = null; img.src = `https://img.youtube.com/vi/${img.dataset.vid}/hqdefault.jpg`; }
 function thumbImg(cover, ytId, cls){
   const src = cover || ytThumb(ytId);
-  return `<img ${cls?`class="${cls}" `:''}src="${escapeHtml(src)}" data-vid="${ytId}" onerror="ytFallback(this)" alt="" loading="lazy">`;
+  return `<img ${cls?`class="${cls}" `:''}src="${escapeHtml(src)}" data-vid="${ytId}" onerror="ytFallback(this)" alt="" loading="lazy" decoding="async">`;
 }
 
 /* Вертикали */
@@ -573,7 +584,8 @@ function playVfs(index){
     const parentIdx = parseInt(f.closest('.vfs-item').dataset.index);
     if(parentIdx !== index) f.src = f.src.replace(/autoplay=1/, 'autoplay=0');
   });
-  item.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.video_id}?autoplay=1&rel=0&playsinline=1" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>`;
+  const src = `https://www.youtube.com/embed/${v.video_id}?autoplay=1&mute=1&rel=0&playsinline=1&modestbranding=1`;
+  item.innerHTML = `<iframe src="${src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen loading="eager"></iframe>`;
 }
 function closeVerticals(){
   if(vfsObserver){ vfsObserver.disconnect(); vfsObserver = null; }
