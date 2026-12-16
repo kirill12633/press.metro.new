@@ -15,14 +15,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="file/main.png" type="image/png">
 <link rel="apple-touch-icon" href="file/main.png">
-<link rel="manifest" href="manifest.json">
-<link rel="alternate" type="application/rss+xml" title="Метро New International" href="feed.xml">
 <link rel="canonical" href="https://kirill12633.github.io/press.metro.new/" id="canonicalLink">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://img.youtube.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -40,9 +38,6 @@
           Метро New <em>International</em>
         </a>
         <div class="header-actions">
-          <button class="icon-btn" onclick="toggleTheme()" aria-label="Переключить тему" title="Тема">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          </button>
           <button class="icon-btn" onclick="openSearch()" aria-label="Поиск" title="Поиск">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </button>
@@ -91,10 +86,10 @@
 
     <div class="date-filter">
       <span class="date-filter-label">Период:</span>
-      <button class="date-chip active" data-filter="all" onclick="setDateFilter('all')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Всё</button>
-      <button class="date-chip" data-filter="hour" onclick="setDateFilter('hour')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>За час</button>
-      <button class="date-chip" data-filter="day" onclick="setDateFilter('day')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>День</button>
-      <button class="date-chip" data-filter="week" onclick="setDateFilter('week')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Неделя</button>
+      <button class="date-chip active" data-filter="all" onclick="setDateFilter('all')">Всё</button>
+      <button class="date-chip" data-filter="hour" onclick="setDateFilter('hour')">За час</button>
+      <button class="date-chip" data-filter="day" onclick="setDateFilter('day')">День</button>
+      <button class="date-chip" data-filter="week" onclick="setDateFilter('week')">Неделя</button>
     </div>
 
     <div class="cat-filter">
@@ -207,18 +202,6 @@
       <h1 class="video-title" id="videoTitle"></h1>
       <div class="video-meta" id="videoMeta"></div>
       <p class="video-desc" id="videoDesc"></p>
-      <div class="share-block">
-        <span class="share-label">Поделиться:</span>
-        <button class="share-btn" onclick="shareVideo()">Поделиться</button>
-        <a class="share-btn" id="videoShareTg" href="#" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 3L2 10.5l6 2 2 6 3.5-3.5 5 3L22 3z"/></svg>
-          Telegram
-        </a>
-        <a class="share-btn" id="videoShareVk" href="#" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.5 13.5h-1.6c-.6 0-1.1-.3-1.4-.8-.7-1.1-1.4-2.2-2.4-2.7v2.4c0 .4-.3.7-.7.7H9.5c-2 0-3.9-1.3-5-3.6-.1-.3.1-.7.5-.7h1.6c.3 0 .5.2.6.4.4 1.1 1 1.9 1.7 2.3V11c0-.4.3-.7.7-.7h1.3c.3 0 .5.2.5.5v3.1c.7-.3 1.3-.9 1.8-1.7.1-.2.3-.3.5-.3h1.6c.3 0 .5.3.3.6-.6 1.1-1.3 2-2.1 2.6.9.5 1.7 1.3 2.3 2.2.2.3 0 .7-.3.7z"/></svg>
-          VK
-        </a>
-      </div>
     </div>
   </main>
 </div>
@@ -366,50 +349,6 @@ function setMeta(title, desc, ogDesc, url, image){
   if(canonical) canonical.href = url;
 }
 
-function injectJsonLd(data, url){
-  const old = document.getElementById('articleJsonLd');
-  if(old) old.remove();
-  if(!data) return;
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "NewsArticle",
-    "headline": data.title,
-    "description": data.excerpt || '',
-    "image": data.cover_image ? [data.cover_image] : [DEFAULT_OG_IMAGE],
-    "datePublished": data.published_at,
-    "dateModified": data.published_at,
-    "author": { "@type": "Person", "name": data.author || 'Редакция Метро New' },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Метро New International",
-      "logo": { "@type": "ImageObject", "url": SITE + 'file/main.png' }
-    },
-    "mainEntityOfPage": { "@type": "WebPage", "@id": url }
-  };
-  const s = document.createElement('script');
-  s.type = 'application/ld+json';
-  s.id = 'articleJsonLd';
-  s.textContent = JSON.stringify(ld);
-  document.head.appendChild(s);
-}
-function removeJsonLd(){
-  const old = document.getElementById('articleJsonLd');
-  if(old) old.remove();
-}
-
-function toggleTheme(){
-  const cur = document.documentElement.getAttribute('data-theme');
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  try { localStorage.setItem('theme', next); } catch(e){}
-}
-(function(){
-  try {
-    const saved = localStorage.getItem('theme');
-    if(saved) document.documentElement.setAttribute('data-theme', saved);
-  } catch(e){}
-})();
-
 function go(url, replace){
   history[replace ? 'replaceState' : 'pushState'](null, '', url);
   render();
@@ -427,7 +366,6 @@ async function render(){
   if(vw) vw.innerHTML = '';
   currentArticle = null;
   currentVideoId = null;
-  removeJsonLd();
   if(p.get('video')) return showVideo(p.get('video'), token);
   if(p.get('article')) return showArticle(p.get('article'), token);
   showHome();
@@ -444,13 +382,7 @@ function showScreen(id){
 
 function showHome(){
   setMeta(DEFAULT_TITLE, DEFAULT_DESC, DEFAULT_OG_DESC, SITE, DEFAULT_OG_IMAGE);
-  removeJsonLd();
   showScreen('screenHome');
-  updateBottomNav('home');
-}
-
-function updateBottomNav(active){
-  document.querySelectorAll('.bn-item').forEach((b,i) => b.classList.toggle('active', ['home','live','verticals','profile'][i] === active));
 }
 
 async function showVideo(videoId, token){
@@ -472,20 +404,7 @@ async function showVideo(videoId, token){
   document.getElementById('videoDesc').textContent = v.short || '';
   document.getElementById('videoMeta').innerHTML = (v.is_live ? '<span style="color:var(--live);font-weight:700;">● LIVE</span> ' : '') + `<span>${escapeHtml(v.duration||'')}</span>`;
   currentVideoId = videoId;
-  const vUrl = SITE + '?video=' + videoId;
-  document.getElementById('videoShareTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(vUrl) + '&text=' + encodeURIComponent(title);
-  document.getElementById('videoShareVk').href = 'https://vk.com/share.php?url=' + encodeURIComponent(vUrl) + '&title=' + encodeURIComponent(title);
-  setMeta(title + ' — Метро New International', v.short || title, v.short || title, vUrl, v.cover_image || DEFAULT_OG_IMAGE);
-}
-
-async function shareVideo(){
-  if(!currentVideoId) return;
-  const url = SITE + '?video=' + currentVideoId;
-  const title = document.getElementById('videoTitle').textContent;
-  try {
-    if(navigator.share) await navigator.share({title, url});
-    else { await navigator.clipboard.writeText(url); const btn = document.querySelector('#screenVideo .share-btn'); if(btn){ const o = btn.innerHTML; btn.innerHTML = '✓ Скопировано'; setTimeout(()=>btn.innerHTML = o, 2000); } }
-  } catch(e){}
+  setMeta(title + ' — Метро New International', v.short || title, v.short || title, SITE + '?video=' + videoId, v.cover_image || DEFAULT_OG_IMAGE);
 }
 
 async function showArticle(id, token){
@@ -515,7 +434,7 @@ async function showArticle(id, token){
   if(data.author) metaHtml = `<div class="article-author">${data.author_avatar?`<img src="${escapeHtml(data.author_avatar)}" alt="">`:''}<span>${escapeHtml(data.author)}</span></div>` + metaHtml;
   document.getElementById('articleMeta').innerHTML = metaHtml;
 
-  // === ОБЛОЖКА + ПОДПИСЬ ===
+  // ОБЛОЖКА + ПОДПИСЬ (отдельный блок, не обрезается)
   const cover = document.getElementById('articleCover');
   const photoAuthor = (data.photo_author || '').trim();
   if(data.cover_image){
@@ -531,7 +450,7 @@ async function showArticle(id, token){
     cover.style.display = 'none';
   }
 
-  // === ТЕЛО СТАТЬИ ===
+  // ТЕЛО
   const bodyEl = document.getElementById('articleBody');
   bodyEl.innerHTML = renderMarkdown(data.body || data.excerpt || '');
   enhanceArticleImages(bodyEl);
@@ -543,8 +462,6 @@ async function showArticle(id, token){
 
   const desc = data.excerpt || data.title;
   setMeta(data.title + ' — Метро New International', desc, desc, pageUrl, data.cover_image || DEFAULT_OG_IMAGE);
-  injectJsonLd(data, pageUrl);
-  db.rpc('increment_view', { news_id: Number(id) }).catch(()=>{});
   window.scrollTo(0,0);
 }
 
@@ -585,26 +502,15 @@ async function shareArticle(){
   } catch(err){ if(err.name !== 'AbortError') console.error(err); }
 }
 
-/* Фильтры */
 function setDateFilter(filter){
   currentDateFilter = filter;
-  try { sessionStorage.setItem('dateFilter', filter); } catch(e){}
   document.querySelectorAll('.date-filter .date-chip').forEach(c => c.classList.toggle('active', c.dataset.filter === filter));
   renderNewsByFilter();
 }
 function setCatFilter(cat){
   currentCatFilter = cat;
-  try { sessionStorage.setItem('catFilter', cat); } catch(e){}
   document.querySelectorAll('.cat-filter .date-chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
   renderNewsByFilter();
-}
-function restoreFilters(){
-  try {
-    const df = sessionStorage.getItem('dateFilter');
-    if(df){ currentDateFilter = df; document.querySelectorAll('.date-filter .date-chip').forEach(c => c.classList.toggle('active', c.dataset.filter === df)); }
-    const cf = sessionStorage.getItem('catFilter');
-    if(cf){ currentCatFilter = cf; document.querySelectorAll('.cat-filter .date-chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cf)); }
-  } catch(e){}
 }
 
 function renderNewsByFilter(){
@@ -647,7 +553,6 @@ async function loadHome(token){
 
     document.getElementById('liveGrid').innerHTML = (lives.data||[]).filter(v=>isValidYT(v.video_id)).map((v,i) => `<div class="live-card" style="animation-delay:${i*0.06}s"><button class="live-thumb" aria-label="Открыть видео: ${escapeHtml(v.title)}" onclick="go('?video=${v.video_id}')">${thumbImg(v.cover_image, v.video_id)}<span class="play">▶</span><span class="duration">${escapeHtml(v.duration||'')}</span></button><div class="live-body"><h3>${escapeHtml(v.title)}</h3><p>${escapeHtml(v.short||'')}</p></div></div>`).join('') || '<p class="empty">Нет трансляций</p>';
 
-    restoreFilters();
     renderNewsByFilter();
 
     document.getElementById('reportsList').innerHTML = (reports.data||[]).filter(v=>isValidYT(v.video_id)).map((v,i) => `<div class="report-item" style="animation-delay:${i*0.06}s"><button class="report-video" aria-label="Открыть видео: ${escapeHtml(v.title)}" onclick="go('?video=${v.video_id}')">${thumbImg(v.cover_image, v.video_id)}<span class="play">▶</span><span class="duration">${escapeHtml(v.duration||'')}</span></button><div class="report-content"><h3>${escapeHtml(v.title)}</h3><p>${escapeHtml(v.short||'')}</p></div><div class="report-meta">${escapeHtml(v.duration||'')}</div></div>`).join('') || '<p class="empty">Нет репортажей</p>';
@@ -667,7 +572,6 @@ function thumbImg(cover, ytId, cls){
   return `<img ${cls?`class="${cls}" `:''}src="${escapeHtml(src)}" data-vid="${ytId}" onerror="ytFallback(this)" alt="" loading="lazy" decoding="async">`;
 }
 
-/* Вертикали */
 function openVerticals(startIndex = 0){
   if(!verticalsCache.length){ alert('Нет вертикальных видео'); return; }
   currentVfsIndex = startIndex;
@@ -722,7 +626,6 @@ function closeVerticals(){
   document.getElementById('vfsScroll').innerHTML = '';
 }
 
-/* Поиск */
 let searchTimer = null;
 function openSearch(){
   document.getElementById('searchModal').classList.add('open');
@@ -750,7 +653,6 @@ async function doSearch(q){
   }
 }
 
-/* Клавиатура */
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){
     if(document.getElementById('vfs').classList.contains('open')) return closeVerticals();
@@ -760,18 +662,11 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* Кнопка «Наверх» */
 window.addEventListener('scroll', () => {
   const btn = document.getElementById('toTop');
   if(btn) btn.classList.toggle('show', window.scrollY > 500);
 }, {passive:true});
 
-/* PWA */
-if('serviceWorker' in navigator){
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-}
-
-/* Инициализация */
 async function boot(){
   if(!db){
     document.getElementById('heroInner').innerHTML = '<p class="empty">Не удалось загрузить сайт. Проверьте соединение и обновите страницу.</p>';
