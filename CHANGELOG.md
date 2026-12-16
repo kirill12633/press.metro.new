@@ -17,6 +17,56 @@
     AI-помощник (автозаголовки, авто-excerpt)
 
     Telegram-бот для публикации
+[Unreleased]
+
+Планируется
+
+- Топ-5 новостей в аналитике
+- AI-помощник (автозаголовки, авто-excerpt)
+- Telegram-бот для публикации
+
+[2.0.1] — 2026-12-16
+
+Добавлено
+
+- Подписи под фото везде: под обложкой статьи, под `<img title="...">` в теле, в карточках на главной, в «Читать также» и в результатах поиска
+- Поле «Автор фото (подпись)» в админке (опциональное) + вывод «Фото: ...»
+- Тёмная тема (`prefers-color-scheme` + переключатель `data-theme` в шапке с `localStorage`)
+- Фильтр по рубрикам на главной (рядом с фильтром по датам)
+- Скелетоны для репортажей и вертикалей
+- Кнопка «Наверх» (появляется после 500px скролла)
+- «Поделиться» для видео (кнопка + Telegram + VK)
+- JSON-LD (`NewsArticle`) для статей
+- Счётчик просмотров (`views` + `increment_view` RPC)
+- PWA: `manifest.json`, `sw.js`, `theme-color`, `apple-touch-icon`
+- RSS: `feed.xml`, `link rel="alternate"`, `robots.txt` со ссылкой на sitemap
+- Вставка YouTube в markdown через `<div class="yt-embed"><iframe ...></iframe></div>`
+- `aria-label` на кнопках видео, `aria-live` на индикаторе обновления
+- `decoding="async"` и `fetchpriority="high"` на изображениях
+
+Изменено
+
+- `showArticle`: обложка обёрнута в `.article-cover-img-wrap`, подпись вынесена в отдельный `div.article-photo-caption` (не обрезается `overflow:hidden`)
+- Видео: `youtube-nocookie.com` заменён на `www.youtube.com/embed`, добавлен `mute=1`, убран `origin`, iframe `position:absolute` внутри `.video-wrap`
+- `marked` и `DOMPurify` подключены синхронно до основного скрипта (починен `**` и markdown)
+- `go(location.pathname)` заменён на `go('./')`, кнопки «Назад» используют `history.back()`
+- `loadHome` принимает `token` и проверяет `renderToken` (устранена гонка при загрузке)
+- `IntersectionObserver` для вертикалей хранится в `vfsObserver` и `disconnect()` при закрытии
+- При скролле вертикалей предыдущее видео останавливается (`autoplay=0`)
+- `currentArticle` / `currentVideoId` сбрасываются при смене экрана
+- Лимиты вынесены в `CONFIG` (`newsLimit: 50`, `verticalsLimit: 8`, `readAlsoLimit: 3`)
+- `style.css` подключён с `?v=3` для сброса кэша
+
+Исправлено
+
+- `**` не работал (markdown не парсился) — исправлено подключением `marked`
+- Видео показывало чёрный экран — исправлено `mute=1`, `position:absolute`, постер до загрузки
+- Подпись под обложкой не отображалась — исправлено `overflow:visible` и выносом подписи из-под `aspect-ratio`
+- `og:image` без фолбэка — теперь всегда подставляется `DEFAULT_OG_IMAGE`
+- `allNewsCache.slice(1)` при пустом кэше — добавлена защита `length > 1`
+- Поиск-заглушка — теперь реальный `ilike` по `title`/`excerpt` с debounce 300мс
+- Ошибки сети в `loadHome` — добавлен `try/catch` с сообщением пользователю
+- `window.supabase` без проверки — `boot()` проверяет `db`
 
 [2.0.0] — 2026-11-02
 
