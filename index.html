@@ -498,36 +498,49 @@ async function showArticle(id, token){
   document.getElementById('readAlso').innerHTML = '';
   document.getElementById('breadcrumbs').innerHTML = '';
   showScreen('screenArticle');
+
   const { data, error } = await db.from('news').select('*').eq('id', id).maybeSingle();
   if(token !== renderToken) return;
   if(error || !data) return go('./', true);
+
   currentArticle = data;
   const cat = catName(data.category_slug);
   const catPathUrl = catPath(data.category_slug) + '/';
   document.getElementById('breadcrumbs').innerHTML = `<a href="./">Главное</a><span class="sep">→</span><a href="${catPathUrl}">${escapeHtml(cat)}</a><span class="sep">→</span><span class="current">${escapeHtml(data.title)}</span>`;
   document.getElementById('articleTitle').textContent = data.title;
+
   let metaHtml = `<span>${escapeHtml(cat)}</span><span>${fmtDate(data.published_at)}</span><span class="read-time">${readingTime(data.body || data.excerpt)}</span>`;
   if(data.views) metaHtml += `<span>👁 ${data.views}</span>`;
   if(data.is_urgent) metaHtml = `<span class="urgent-badge" style="margin-right:4px;">Срочно</span>` + metaHtml;
   if(data.author) metaHtml = `<div class="article-author">${data.author_avatar?`<img src="${escapeHtml(data.author_avatar)}" alt="">`:''}<span>${escapeHtml(data.author)}</span></div>` + metaHtml;
   document.getElementById('articleMeta').innerHTML = metaHtml;
+
+  // === ОБЛОЖКА + ПОДПИСЬ ===
   const cover = document.getElementById('articleCover');
-  const photoAuthor = data.photo_author || '';
+  const photoAuthor = (data.photo_author || '').trim();
   if(data.cover_image){
-    const caption = photoAuthor ? `<figcaption>Фото: ${escapeHtml(photoAuthor)}</figcaption>` : '';
-    cover.innerHTML = `<figure><img src="${escapeHtml(data.cover_image)}" alt="${escapeHtml(data.title)}">${caption}</figure>`;
+    cover.innerHTML = `
+      <div class="article-cover-img-wrap">
+        <img src="${escapeHtml(data.cover_image)}" alt="${escapeHtml(data.title)}">
+      </div>
+      ${photoAuthor ? `<div class="article-photo-caption">Фото: ${escapeHtml(photoAuthor)}</div>` : ''}
+    `;
     cover.style.display = 'block';
   } else {
     cover.innerHTML = '';
     cover.style.display = 'none';
   }
+
+  // === ТЕЛО СТАТЬИ ===
   const bodyEl = document.getElementById('articleBody');
   bodyEl.innerHTML = renderMarkdown(data.body || data.excerpt || '');
   enhanceArticleImages(bodyEl);
+
   const pageUrl = SITE + '?article=' + id;
   document.getElementById('shareTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(pageUrl) + '&text=' + encodeURIComponent(data.title);
   document.getElementById('shareVk').href = 'https://vk.com/share.php?url=' + encodeURIComponent(pageUrl) + '&title=' + encodeURIComponent(data.title);
   loadReadAlso(data.category_slug, id);
+
   const desc = data.excerpt || data.title;
   setMeta(data.title + ' — Метро New International', desc, desc, pageUrl, data.cover_image || DEFAULT_OG_IMAGE);
   injectJsonLd(data, pageUrl);
