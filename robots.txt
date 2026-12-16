@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kirill12633.github.io/press.metro.new/sitemap.xml
