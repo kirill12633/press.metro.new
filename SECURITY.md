@@ -43,7 +43,7 @@
 
 Не создавайте публичных issue.
 
-1. Напишите в Telegram: [@Metro_New_Official](https://t.me/Metro_New_Official) или на почту **security@metro.new**.
+1. Напишите в Telegram: [@Metro_New_Official](https://t.me/Metro_New_Official) или на почту **metro.new.help@gmail.com**.
 2. Укажите:
    - версию (`CHANGELOG.md`),
    - шаги воспроизведения,
@@ -119,5 +119,5 @@
 ## Контакты
 
 - Telegram: [@Metro_New_Official](https://t.me/Metro_New_Official)
-- Email: **security@metro.new**
+- Email: **metro.new.help@gmail.com**
 - Discord: https://discord.com/invite/WjGZBs3HMX
