@@ -11,8 +11,12 @@
 <meta property="og:url" content="https://kirill12633.github.io/press.metro.new/">
 <meta property="og:image" content="https://kirill12633.github.io/press.metro.new/file/main.png">
 <meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#ef4444">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="file/main.png" type="image/png">
+<link rel="apple-touch-icon" href="file/main.png">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="Метро New International" href="feed.xml">
 <link rel="canonical" href="https://kirill12633.github.io/press.metro.new/" id="canonicalLink">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +40,9 @@
           Метро New <em>International</em>
         </a>
         <div class="header-actions">
+          <button class="icon-btn" onclick="toggleTheme()" aria-label="Переключить тему" title="Тема">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
           <button class="icon-btn" onclick="openSearch()" aria-label="Поиск" title="Поиск">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </button>
@@ -90,6 +97,17 @@
       <button class="date-chip" data-filter="week" onclick="setDateFilter('week')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Неделя</button>
     </div>
 
+    <div class="cat-filter">
+      <span class="date-filter-label">Рубрика:</span>
+      <button class="date-chip active" data-cat="all" onclick="setCatFilter('all')">Все</button>
+      <button class="date-chip" data-cat="world" onclick="setCatFilter('world')">Мир</button>
+      <button class="date-chip" data-cat="tech" onclick="setCatFilter('tech')">Технологии</button>
+      <button class="date-chip" data-cat="culture" onclick="setCatFilter('culture')">Культура</button>
+      <button class="date-chip" data-cat="sport" onclick="setCatFilter('sport')">Спорт</button>
+      <button class="date-chip" data-cat="weather" onclick="setCatFilter('weather')">Погода</button>
+      <button class="date-chip" data-cat="other" onclick="setCatFilter('other')">Другое</button>
+    </div>
+
     <section class="news-grid" id="newsGrid">
       <article class="skel-card"><div class="skel-img skeleton"></div><div class="skel-body"><div class="skeleton skel-line short"></div><div class="skeleton skel-line tall"></div><div class="skeleton skel-line"></div></div></article>
       <article class="skel-card"><div class="skel-img skeleton"></div><div class="skel-body"><div class="skeleton skel-line short"></div><div class="skeleton skel-line tall"></div><div class="skeleton skel-line"></div></div></article>
@@ -97,7 +115,10 @@
 
     <section class="reports-section">
       <div class="section-title" style="padding-top:0;">Репортажи</div>
-      <div class="reports-list" id="reportsList"></div>
+      <div class="reports-list" id="reportsList">
+        <div class="report-item"><div class="skeleton" style="aspect-ratio:16/9;border-radius:var(--radius-sm);"></div><div><div class="skeleton skel-line tall"></div><div class="skeleton skel-line med"></div></div><div class="skeleton" style="width:40px;height:14px;"></div></div>
+        <div class="report-item"><div class="skeleton" style="aspect-ratio:16/9;border-radius:var(--radius-sm);"></div><div><div class="skeleton skel-line tall"></div><div class="skeleton skel-line med"></div></div><div class="skeleton" style="width:40px;height:14px;"></div></div>
+      </div>
     </section>
 
     <section class="verticals-section">
@@ -105,7 +126,11 @@
         <div class="section-title" style="padding:0;">Вертикали</div>
         <a href="#" class="see-all" onclick="openVerticals(0);return false;">Смотреть все →</a>
       </div>
-      <div class="verticals-scroll" id="verticalsScroll"></div>
+      <div class="verticals-scroll" id="verticalsScroll">
+        <div class="skeleton" style="flex:0 0 180px;aspect-ratio:9/16;border-radius:var(--radius);"></div>
+        <div class="skeleton" style="flex:0 0 180px;aspect-ratio:9/16;border-radius:var(--radius);"></div>
+        <div class="skeleton" style="flex:0 0 180px;aspect-ratio:9/16;border-radius:var(--radius);"></div>
+      </div>
     </section>
   </main>
 
@@ -182,6 +207,18 @@
       <h1 class="video-title" id="videoTitle"></h1>
       <div class="video-meta" id="videoMeta"></div>
       <p class="video-desc" id="videoDesc"></p>
+      <div class="share-block">
+        <span class="share-label">Поделиться:</span>
+        <button class="share-btn" onclick="shareVideo()">Поделиться</button>
+        <a class="share-btn" id="videoShareTg" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 3L2 10.5l6 2 2 6 3.5-3.5 5 3L22 3z"/></svg>
+          Telegram
+        </a>
+        <a class="share-btn" id="videoShareVk" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.5 13.5h-1.6c-.6 0-1.1-.3-1.4-.8-.7-1.1-1.4-2.2-2.4-2.7v2.4c0 .4-.3.7-.7.7H9.5c-2 0-3.9-1.3-5-3.6-.1-.3.1-.7.5-.7h1.6c.3 0 .5.2.6.4.4 1.1 1 1.9 1.7 2.3V11c0-.4.3-.7.7-.7h1.3c.3 0 .5.2.5.5v3.1c.7-.3 1.3-.9 1.8-1.7.1-.2.3-.3.5-.3h1.6c.3 0 .5.3.3.6-.6 1.1-1.3 2-2.1 2.6.9.5 1.7 1.3 2.3 2.2.2.3 0 .7-.3.7z"/></svg>
+          VK
+        </a>
+      </div>
     </div>
   </main>
 </div>
@@ -266,7 +303,8 @@
   <div class="vfs-hint" id="vfsHint">Свайп ↑↓ для переключения</div>
 </div>
 
-<!-- ВАЖНО: marked и DOMPurify ДО основного скрипта -->
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Наверх">↑</button>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.8/dist/purify.min.js"></script>
@@ -284,8 +322,10 @@ const isValidNum = id => /^\d{1,15}$/.test(id);
 
 let renderToken = 0;
 let currentArticle = null;
+let currentVideoId = null;
 let allNewsCache = [];
 let currentDateFilter = 'all';
+let currentCatFilter = 'all';
 let verticalsCache = [];
 let currentVfsIndex = 0;
 let vfsObserver = null;
@@ -301,7 +341,6 @@ function escapeHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'
 const fmtDate = d => new Date(d).toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'});
 function readingTime(text){ const w = String(text||'').trim().split(/\s+/).length; return Math.max(1, Math.ceil(w/200)) + ' мин'; }
 
-/* Markdown: синхронно, библиотеки уже загружены */
 function renderMarkdown(md){
   if(!window.marked || !window.DOMPurify){
     return escapeHtml(md || '').replace(/\n/g, '<br>');
@@ -327,6 +366,50 @@ function setMeta(title, desc, ogDesc, url, image){
   if(canonical) canonical.href = url;
 }
 
+function injectJsonLd(data, url){
+  const old = document.getElementById('articleJsonLd');
+  if(old) old.remove();
+  if(!data) return;
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "headline": data.title,
+    "description": data.excerpt || '',
+    "image": data.cover_image ? [data.cover_image] : [DEFAULT_OG_IMAGE],
+    "datePublished": data.published_at,
+    "dateModified": data.published_at,
+    "author": { "@type": "Person", "name": data.author || 'Редакция Метро New' },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Метро New International",
+      "logo": { "@type": "ImageObject", "url": SITE + 'file/main.png' }
+    },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": url }
+  };
+  const s = document.createElement('script');
+  s.type = 'application/ld+json';
+  s.id = 'articleJsonLd';
+  s.textContent = JSON.stringify(ld);
+  document.head.appendChild(s);
+}
+function removeJsonLd(){
+  const old = document.getElementById('articleJsonLd');
+  if(old) old.remove();
+}
+
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('theme', next); } catch(e){}
+}
+(function(){
+  try {
+    const saved = localStorage.getItem('theme');
+    if(saved) document.documentElement.setAttribute('data-theme', saved);
+  } catch(e){}
+})();
+
 function go(url, replace){
   history[replace ? 'replaceState' : 'pushState'](null, '', url);
   render();
@@ -343,6 +426,8 @@ async function render(){
   const vw = document.getElementById('videoWrap');
   if(vw) vw.innerHTML = '';
   currentArticle = null;
+  currentVideoId = null;
+  removeJsonLd();
   if(p.get('video')) return showVideo(p.get('video'), token);
   if(p.get('article')) return showArticle(p.get('article'), token);
   showHome();
@@ -359,6 +444,7 @@ function showScreen(id){
 
 function showHome(){
   setMeta(DEFAULT_TITLE, DEFAULT_DESC, DEFAULT_OG_DESC, SITE, DEFAULT_OG_IMAGE);
+  removeJsonLd();
   showScreen('screenHome');
   updateBottomNav('home');
 }
@@ -369,7 +455,9 @@ function updateBottomNav(active){
 
 async function showVideo(videoId, token){
   if(!isValidYT(videoId)) return go('./', true);
-  document.getElementById('videoWrap').innerHTML = '<div class="skeleton" style="width:100%;aspect-ratio:16/9;"></div>';
+  if(token !== renderToken) return;
+  const wrap = document.getElementById('videoWrap');
+  wrap.innerHTML = `<img src="https://img.youtube.com/vi/${videoId}/maxresdefault.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" alt="" onerror="this.src='https://img.youtube.com/vi/${videoId}/hqdefault.jpg'">`;
   document.getElementById('videoTitle').textContent = 'Загрузка...';
   document.getElementById('videoDesc').textContent = '';
   document.getElementById('videoMeta').innerHTML = '';
@@ -379,15 +467,30 @@ async function showVideo(videoId, token){
   if(error || !v) return go('./', true);
   const title = v.title || 'Видео';
   const src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&rel=0&playsinline=1&modestbranding=1`;
-  document.getElementById('videoWrap').innerHTML = `<iframe src="${src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen loading="eager" title="${escapeHtml(title)}"></iframe>`;
+  wrap.innerHTML = `<iframe src="${src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen loading="eager" title="${escapeHtml(title)}"></iframe>`;
   document.getElementById('videoTitle').textContent = title;
   document.getElementById('videoDesc').textContent = v.short || '';
   document.getElementById('videoMeta').innerHTML = (v.is_live ? '<span style="color:var(--live);font-weight:700;">● LIVE</span> ' : '') + `<span>${escapeHtml(v.duration||'')}</span>`;
-  setMeta(title + ' — Метро New International', v.short || title, v.short || title, SITE + '?video=' + videoId, v.cover_image || DEFAULT_OG_IMAGE);
+  currentVideoId = videoId;
+  const vUrl = SITE + '?video=' + videoId;
+  document.getElementById('videoShareTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(vUrl) + '&text=' + encodeURIComponent(title);
+  document.getElementById('videoShareVk').href = 'https://vk.com/share.php?url=' + encodeURIComponent(vUrl) + '&title=' + encodeURIComponent(title);
+  setMeta(title + ' — Метро New International', v.short || title, v.short || title, vUrl, v.cover_image || DEFAULT_OG_IMAGE);
+}
+
+async function shareVideo(){
+  if(!currentVideoId) return;
+  const url = SITE + '?video=' + currentVideoId;
+  const title = document.getElementById('videoTitle').textContent;
+  try {
+    if(navigator.share) await navigator.share({title, url});
+    else { await navigator.clipboard.writeText(url); const btn = document.querySelector('#screenVideo .share-btn'); if(btn){ const o = btn.innerHTML; btn.innerHTML = '✓ Скопировано'; setTimeout(()=>btn.innerHTML = o, 2000); } }
+  } catch(e){}
 }
 
 async function showArticle(id, token){
   if(!isValidNum(id)) return go('./', true);
+  if(token !== renderToken) return;
   document.getElementById('articleTitle').textContent = 'Загрузка...';
   document.getElementById('articleBody').innerHTML = '<div class="skeleton skel-line"></div><div class="skeleton skel-line med"></div>';
   document.getElementById('articleCover').innerHTML = '';
@@ -404,12 +507,14 @@ async function showArticle(id, token){
   document.getElementById('breadcrumbs').innerHTML = `<a href="./">Главное</a><span class="sep">→</span><a href="${catPathUrl}">${escapeHtml(cat)}</a><span class="sep">→</span><span class="current">${escapeHtml(data.title)}</span>`;
   document.getElementById('articleTitle').textContent = data.title;
   let metaHtml = `<span>${escapeHtml(cat)}</span><span>${fmtDate(data.published_at)}</span><span class="read-time">${readingTime(data.body || data.excerpt)}</span>`;
+  if(data.views) metaHtml += `<span>👁 ${data.views}</span>`;
   if(data.is_urgent) metaHtml = `<span class="urgent-badge" style="margin-right:4px;">Срочно</span>` + metaHtml;
   if(data.author) metaHtml = `<div class="article-author">${data.author_avatar?`<img src="${escapeHtml(data.author_avatar)}" alt="">`:''}<span>${escapeHtml(data.author)}</span></div>` + metaHtml;
   document.getElementById('articleMeta').innerHTML = metaHtml;
   const cover = document.getElementById('articleCover');
+  const photoAuthor = data.photo_author || '';
   if(data.cover_image){
-    const caption = data.photo_author ? `<figcaption>Фото: ${escapeHtml(data.photo_author)}</figcaption>` : '';
+    const caption = photoAuthor ? `<figcaption>Фото: ${escapeHtml(photoAuthor)}</figcaption>` : '';
     cover.innerHTML = `<figure><img src="${escapeHtml(data.cover_image)}" alt="${escapeHtml(data.title)}">${caption}</figure>`;
     cover.style.display = 'block';
   } else {
@@ -425,15 +530,17 @@ async function showArticle(id, token){
   loadReadAlso(data.category_slug, id);
   const desc = data.excerpt || data.title;
   setMeta(data.title + ' — Метро New International', desc, desc, pageUrl, data.cover_image || DEFAULT_OG_IMAGE);
+  injectJsonLd(data, pageUrl);
+  db.rpc('increment_view', { news_id: Number(id) }).catch(()=>{});
   window.scrollTo(0,0);
 }
 
-/* Подписи под <img> в теле: из title или data-caption */
 function enhanceArticleImages(root){
   root.querySelectorAll('img').forEach(img => {
-    const caption = img.getAttribute('data-caption') || img.getAttribute('title') || '';
+    let caption = img.getAttribute('data-caption') || img.getAttribute('title') || '';
     if(!caption) return;
     if(img.closest('figure')) return;
+    if(!/^фото:/i.test(caption)) caption = 'Фото: ' + caption;
     const fig = document.createElement('figure');
     img.parentNode.insertBefore(fig, img);
     fig.appendChild(img);
@@ -453,7 +560,7 @@ async function loadReadAlso(categorySlug, excludeId){
 }
 
 function renderReadAlso(list){
-  document.getElementById('readAlso').innerHTML = `<h2>Читать также</h2><div class="read-also-grid">${list.map(n => `<a class="ra-card" href="?article=${n.id}" onclick="go('?article=${n.id}');return false;">${n.cover_image?`<div class="ra-img"><img src="${escapeHtml(n.cover_image)}" alt="${escapeHtml(n.title)}" loading="lazy"></div>`:''}<div class="ra-body"><span class="ra-cat">${escapeHtml(catName(n.category_slug))}</span><h3>${escapeHtml(n.title)}</h3><div class="ra-date">${fmtDate(n.published_at)}</div></div></a>`).join('')}</div>`;
+  document.getElementById('readAlso').innerHTML = `<h2>Читать также</h2><div class="read-also-grid">${list.map(n => `<a class="ra-card" href="?article=${n.id}" onclick="go('?article=${n.id}');return false;">${n.cover_image?`<div class="ra-img"><img src="${escapeHtml(n.cover_image)}" alt="${escapeHtml(n.title)}" loading="lazy">${n.photo_author?`<span class="ra-photo-caption">Фото: ${escapeHtml(n.photo_author)}</span>`:''}</div>`:''}<div class="ra-body"><span class="ra-cat">${escapeHtml(catName(n.category_slug))}</span><h3>${escapeHtml(n.title)}</h3><div class="ra-date">${fmtDate(n.published_at)}</div></div></a>`).join('')}</div>`;
 }
 
 async function shareArticle(){
@@ -465,17 +572,25 @@ async function shareArticle(){
   } catch(err){ if(err.name !== 'AbortError') console.error(err); }
 }
 
-/* Дата-фильтр */
+/* Фильтры */
 function setDateFilter(filter){
   currentDateFilter = filter;
   try { sessionStorage.setItem('dateFilter', filter); } catch(e){}
-  document.querySelectorAll('.date-chip').forEach(c => c.classList.toggle('active', c.dataset.filter === filter));
+  document.querySelectorAll('.date-filter .date-chip').forEach(c => c.classList.toggle('active', c.dataset.filter === filter));
   renderNewsByFilter();
 }
-function restoreDateFilter(){
+function setCatFilter(cat){
+  currentCatFilter = cat;
+  try { sessionStorage.setItem('catFilter', cat); } catch(e){}
+  document.querySelectorAll('.cat-filter .date-chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+  renderNewsByFilter();
+}
+function restoreFilters(){
   try {
-    const saved = sessionStorage.getItem('dateFilter');
-    if(saved){ currentDateFilter = saved; document.querySelectorAll('.date-chip').forEach(c => c.classList.toggle('active', c.dataset.filter === saved)); }
+    const df = sessionStorage.getItem('dateFilter');
+    if(df){ currentDateFilter = df; document.querySelectorAll('.date-filter .date-chip').forEach(c => c.classList.toggle('active', c.dataset.filter === df)); }
+    const cf = sessionStorage.getItem('catFilter');
+    if(cf){ currentCatFilter = cf; document.querySelectorAll('.cat-filter .date-chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cf)); }
   } catch(e){}
 }
 
@@ -484,15 +599,15 @@ function renderNewsByFilter(){
   const thresholds = { hour: 60*60*1000, day: 24*60*60*1000, week: 7*24*60*60*1000 };
   let list = allNewsCache.length > 1 ? allNewsCache.slice(1) : [];
   if(currentDateFilter !== 'all'){ const t = thresholds[currentDateFilter]; list = list.filter(n => (now - new Date(n.published_at)) <= t); }
+  if(currentCatFilter !== 'all'){ list = list.filter(n => n.category_slug === currentCatFilter); }
   const grid = document.getElementById('newsGrid');
   if(!list.length){ grid.innerHTML = '<p class="empty">Нет новостей за выбранный период</p>'; return; }
   grid.innerHTML = list.map((n,i) => {
     const readMin = readingTime(n.body || n.excerpt);
-    return `<article class="card"><a class="card-link" href="?article=${n.id}" onclick="go('?article=${n.id}');return false;" style="animation-delay:${i*0.05}s">${n.cover_image?`<div class="card-img"><img src="${escapeHtml(n.cover_image)}" alt="${escapeHtml(n.title)}" loading="lazy"></div>`:''}<div class="card-content"><div class="card-tagline">${n.is_urgent?'<span class="card-urgent">Срочно</span>':''}<span class="card-category">${escapeHtml(catName(n.category_slug))}</span></div><h3>${escapeHtml(n.title)}</h3><p>${escapeHtml(n.excerpt||'')}</p><div class="meta"><span>${fmtDate(n.published_at)}</span>${n.author?`<span>${escapeHtml(n.author)}</span>`:''}<span class="read-time">${readMin}</span></div><div class="card-cta">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div></a></article>`;
+    return `<article class="card"><a class="card-link" href="?article=${n.id}" onclick="go('?article=${n.id}');return false;" style="animation-delay:${i*0.05}s">${n.cover_image?`<div class="card-img"><img src="${escapeHtml(n.cover_image)}" alt="${escapeHtml(n.title)}" loading="lazy" decoding="async">${n.photo_author?`<span class="card-photo-caption">Фото: ${escapeHtml(n.photo_author)}</span>`:''}</div>`:''}<div class="card-content"><div class="card-tagline">${n.is_urgent?'<span class="card-urgent">Срочно</span>':''}<span class="card-category">${escapeHtml(catName(n.category_slug))}</span></div><h3>${escapeHtml(n.title)}</h3><p>${escapeHtml(n.excerpt||'')}</p><div class="meta"><span>${fmtDate(n.published_at)}</span>${n.author?`<span>${escapeHtml(n.author)}</span>`:''}<span class="read-time">${readMin}</span></div><div class="card-cta">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div></a></article>`;
   }).join('');
 }
 
-/* Загрузка главной */
 async function loadHome(token){
   try {
     const [lives, news, reports, verts] = await Promise.all([
@@ -517,14 +632,14 @@ async function loadHome(token){
         <a href="?article=${first.id}" onclick="go('?article=${first.id}');return false;" class="hero-cta">Читать полностью <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>`;
     } else { heroInner.innerHTML = '<p class="empty">Нет новостей</p>'; }
 
-    document.getElementById('liveGrid').innerHTML = (lives.data||[]).filter(v=>isValidYT(v.video_id)).map((v,i) => `<div class="live-card" style="animation-delay:${i*0.06}s"><button class="live-thumb" onclick="go('?video=${v.video_id}')">${thumbImg(v.cover_image, v.video_id)}<span class="play">▶</span><span class="duration">${escapeHtml(v.duration||'')}</span></button><div class="live-body"><h3>${escapeHtml(v.title)}</h3><p>${escapeHtml(v.short||'')}</p></div></div>`).join('') || '<p class="empty">Нет трансляций</p>';
+    document.getElementById('liveGrid').innerHTML = (lives.data||[]).filter(v=>isValidYT(v.video_id)).map((v,i) => `<div class="live-card" style="animation-delay:${i*0.06}s"><button class="live-thumb" aria-label="Открыть видео: ${escapeHtml(v.title)}" onclick="go('?video=${v.video_id}')">${thumbImg(v.cover_image, v.video_id)}<span class="play">▶</span><span class="duration">${escapeHtml(v.duration||'')}</span></button><div class="live-body"><h3>${escapeHtml(v.title)}</h3><p>${escapeHtml(v.short||'')}</p></div></div>`).join('') || '<p class="empty">Нет трансляций</p>';
 
-    restoreDateFilter();
+    restoreFilters();
     renderNewsByFilter();
 
-    document.getElementById('reportsList').innerHTML = (reports.data||[]).filter(v=>isValidYT(v.video_id)).map((v,i) => `<div class="report-item" style="animation-delay:${i*0.06}s"><button class="report-video" onclick="go('?video=${v.video_id}')">${thumbImg(v.cover_image, v.video_id)}<span class="play">▶</span><span class="duration">${escapeHtml(v.duration||'')}</span></button><div class="report-content"><h3>${escapeHtml(v.title)}</h3><p>${escapeHtml(v.short||'')}</p></div><div class="report-meta">${escapeHtml(v.duration||'')}</div></div>`).join('') || '<p class="empty">Нет репортажей</p>';
+    document.getElementById('reportsList').innerHTML = (reports.data||[]).filter(v=>isValidYT(v.video_id)).map((v,i) => `<div class="report-item" style="animation-delay:${i*0.06}s"><button class="report-video" aria-label="Открыть видео: ${escapeHtml(v.title)}" onclick="go('?video=${v.video_id}')">${thumbImg(v.cover_image, v.video_id)}<span class="play">▶</span><span class="duration">${escapeHtml(v.duration||'')}</span></button><div class="report-content"><h3>${escapeHtml(v.title)}</h3><p>${escapeHtml(v.short||'')}</p></div><div class="report-meta">${escapeHtml(v.duration||'')}</div></div>`).join('') || '<p class="empty">Нет репортажей</p>';
 
-    document.getElementById('verticalsScroll').innerHTML = verticalsCache.map((v,i) => `<button class="v-card" onclick="openVerticals(${i})" style="animation-delay:${i*0.06}s">${thumbImg(v.cover_image, v.video_id, 'v-bg')}<span class="v-badge">${escapeHtml(v.duration||'')}</span><span class="v-text"><span class="v-title">${escapeHtml(v.title)}</span><span class="v-meta">${escapeHtml(v.short||'')}</span></span></button>`).join('');
+    document.getElementById('verticalsScroll').innerHTML = verticalsCache.map((v,i) => `<button class="v-card" aria-label="Открыть видео: ${escapeHtml(v.title)}" onclick="openVerticals(${i})" style="animation-delay:${i*0.06}s">${thumbImg(v.cover_image, v.video_id, 'v-bg')}<span class="v-badge">${escapeHtml(v.duration||'')}</span><span class="v-text"><span class="v-title">${escapeHtml(v.title)}</span><span class="v-meta">${escapeHtml(v.short||'')}</span></span></button>`).join('');
   } catch(err){
     console.error('loadHome:', err);
     document.getElementById('heroInner').innerHTML = '<p class="empty">Не удалось загрузить новости. Проверьте соединение.</p>';
@@ -612,10 +727,10 @@ async function doSearch(q){
   const container = document.getElementById('searchResults');
   container.innerHTML = '<div class="search-hint">Поиск...</div>';
   try {
-    const { data, error } = await db.from('news').select('id,title,excerpt,category_slug,published_at,cover_image').eq('status','published').or(`title.ilike.%${q}%,excerpt.ilike.%${q}%`).order('published_at',{ascending:false}).limit(10);
+    const { data, error } = await db.from('news').select('id,title,excerpt,category_slug,published_at,cover_image,photo_author').eq('status','published').or(`title.ilike.%${q}%,excerpt.ilike.%${q}%`).order('published_at',{ascending:false}).limit(10);
     if(error) throw error;
     if(!data || !data.length){ container.innerHTML = '<div class="search-hint">Ничего не найдено</div>'; return; }
-    container.innerHTML = `<div class="read-also-grid" style="margin-top:8px;">${data.map(n => `<a class="ra-card" href="?article=${n.id}" onclick="closeSearch();go('?article=${n.id}');return false;">${n.cover_image?`<div class="ra-img"><img src="${escapeHtml(n.cover_image)}" alt="${escapeHtml(n.title)}" loading="lazy"></div>`:''}<div class="ra-body"><span class="ra-cat">${escapeHtml(catName(n.category_slug))}</span><h3>${escapeHtml(n.title)}</h3><div class="ra-date">${fmtDate(n.published_at)}</div></div></a>`).join('')}</div>`;
+    container.innerHTML = `<div class="read-also-grid" style="margin-top:8px;">${data.map(n => `<a class="ra-card" href="?article=${n.id}" onclick="closeSearch();go('?article=${n.id}');return false;">${n.cover_image?`<div class="ra-img"><img src="${escapeHtml(n.cover_image)}" alt="${escapeHtml(n.title)}" loading="lazy">${n.photo_author?`<span class="ra-photo-caption">Фото: ${escapeHtml(n.photo_author)}</span>`:''}</div>`:''}<div class="ra-body"><span class="ra-cat">${escapeHtml(catName(n.category_slug))}</span><h3>${escapeHtml(n.title)}</h3><div class="ra-date">${fmtDate(n.published_at)}</div></div></a>`).join('')}</div>`;
   } catch(err){
     console.error('doSearch', err);
     container.innerHTML = '<div class="search-hint">Ошибка поиска</div>';
@@ -631,6 +746,17 @@ document.addEventListener('keydown', e => {
     if(active && active.id !== 'screenHome') goBack();
   }
 });
+
+/* Кнопка «Наверх» */
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('toTop');
+  if(btn) btn.classList.toggle('show', window.scrollY > 500);
+}, {passive:true});
+
+/* PWA */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
 
 /* Инициализация */
 async function boot(){
